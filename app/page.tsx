@@ -130,7 +130,7 @@ export default function Home() {
       </section>
 
       {/* Specialties: a row of cards that turn in 3D as they pass the middle of the screen */}
-      <section data-fx="flow" className="on-dark relative mx-3 overflow-clip rounded-[32px] bg-deep text-white lg:mx-5 lg:rounded-[40px]">
+      <section data-fx="flow" className="on-dark relative mx-3 mt-20 overflow-clip rounded-[32px] lg:mt-28 bg-deep text-white lg:mx-5 lg:rounded-[40px]">
         <div className="lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:flex-col lg:motion-safe:justify-start">
           <div className="pad flex flex-wrap items-end justify-between gap-6 pt-20 lg:pt-[112px]">
             <h2 data-lines className="t2 max-w-[14em]">Featured Compounding <em className="accent">Specialties</em></h2>

@@ -78,10 +78,10 @@ export default function Services() {
             {services.map((s, i) => (
               <article key={s.id} id={s.id} data-panel className="grid scroll-mt-20 lg:h-svh lg:w-[min(1500px,100vw)] lg:shrink-0 lg:grid-cols-[1.05fr_1fr]">
                 <div className="relative h-[62svh] overflow-hidden lg:h-full"><Image src={`/pics/${s.id}.jpg`} alt={s.alt} width={2000} height={1500} loading={i < 2 ? "eager" : "lazy"} sizes="(min-width: 64rem) 55vw, 100vw" className={`cover scale-[1.2] ${s.focus}`} /></div>
-                <div className="flex flex-col justify-center px-[clamp(20px,4.5vw,80px)] py-16 lg:pt-28">
-                  <p data-item className="font-display font-semibold text-[clamp(4rem,8vw,8rem)] leading-none text-gold">0{i + 1}</p>
-                  <h2 data-item className="t2 mt-6">{s.title}</h2>
-                  <div data-item className="lead mt-7 max-w-[34em] text-white/85">{s.body}</div>
+                <div className="flex flex-col justify-center px-[clamp(20px,4.5vw,80px)] py-16 lg:pt-[104px] lg:pb-[5svh]">
+                  <p data-item className="font-display font-semibold text-[clamp(4rem,8vw,8rem)] leading-none text-gold lg:text-[min(7vw,10svh)]">0{i + 1}</p>
+                  <h2 data-item className="t2 mt-6 lg:mt-[2svh] lg:text-[min(3.6vw,6svh)]">{s.title}</h2>
+                  <div data-item className="lead mt-7 max-w-[34em] text-white/85 lg:mt-[3svh] lg:text-[clamp(14px,min(1.2vw,2.3svh),19px)]">{s.body}</div>
                 </div>
               </article>
             ))}
