@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { LogoSwap } from "@/components/logo-swap";
 import { PageMotion } from "@/components/page-motion";
-import { Button } from "@/components/ui";
-import { links, telHref } from "@/lib/site";
+import { Arrow, Button, Stars } from "@/components/ui";
+import { insurers } from "@/lib/insurers";
+import { links, site, telHref } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Services" };
 
@@ -47,6 +50,14 @@ const services = [
   },
 ];
 
+const steps = [
+  { title: "Transfer Your Prescriptions", text: "Use our transfer page or call us.", go: "Transfer", href: "/transfer" },
+  { title: "Refill", text: "Use our refill page or call us.", go: "Refill", href: "/refill" },
+  { title: "Free Medication Delivery", text: "Our free delivery service brings the store to your door.", go: "Call Us", href: telHref },
+];
+
+const specialties = ["Dermatology", "Dental", "Hormone Replacement", "Pain Management", "Pediatrics", "Veterinary", "Podiatry", "Sports Medicine"];
+
 export default function Services() {
   return (
     <PageMotion>
@@ -76,6 +87,72 @@ export default function Services() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Getting started: the three steps from the FAQ, joined by a line that draws as you scroll */}
+      <section className="pad py-24 lg:py-36">
+        <div className="grid items-end gap-8 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+          <h2 data-lines className="t2">What do I do if I want to start with <em className="accent">your pharmacy?</em></h2>
+          <p data-up className="lead text-slate">Call us at <a href={telHref} className="link">{site.phone}</a>, or use the pages below.</p>
+        </div>
+        <div data-fx="steps" className="relative mt-16 lg:mt-24">
+          <svg aria-hidden viewBox="0 0 1000 10" preserveAspectRatio="none" className="absolute top-[34px] left-[6%] h-[10px] w-[88%] max-lg:hidden"><path data-step-line d="M0 5H1000" pathLength={1} strokeDasharray="1" strokeDashoffset="1" fill="none" stroke="var(--color-gold)" strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg>
+          <ol className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+            {steps.map((s, i) => (
+              <li key={s.title} data-step>
+                <Link href={s.href} className="group flex h-full flex-col rounded-[28px] border border-line bg-white p-8 transition-[border-color,translate,box-shadow] duration-500 ease-out-soft hover:-translate-y-1.5 hover:border-gold hover:shadow-[0_30px_60px_-30px_rgb(23_24_27/0.35)] lg:p-10">
+                  <span className="relative flex size-[68px] items-center justify-center rounded-full bg-deep text-[18px] font-semibold text-gold tabular-nums">0{i + 1}</span>
+                  <h3 className="t3 mt-10">{s.title}</h3>
+                  <p className="mt-4 text-slate">{s.text}</p>
+                  <span className="mt-auto flex items-center gap-2 pt-10 font-semibold">{s.go}<Arrow /></span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Compounding specialties running across in two rows */}
+      <section className="on-dark overflow-clip rounded-[32px] bg-deep py-24 text-white mx-3 lg:mx-5 lg:rounded-[40px] lg:py-32">
+        <div className="pad flex flex-wrap items-end justify-between gap-8">
+          <h2 data-lines className="t2">Compounding <em className="accent">Specialties</em></h2>
+          <Button href="/compounding" kind="gold">What is Compounding?</Button>
+        </div>
+        <div className="mt-14 space-y-3 lg:mt-20">
+          {[0, 1].map((row) => (
+            <div key={row} aria-hidden={row === 1 || undefined} className={`marquee ${row ? "[animation-direction:reverse]" : ""}`}>
+              {[0, 1].map((half) => (
+                <ul key={half} aria-hidden={half === 1 || undefined} className="flex shrink-0 items-center">
+                  {(row ? [...specialties].reverse() : specialties).map((n) => (
+                    <li key={n} className="flex items-center font-display text-[clamp(2.4rem,5.5vw,5.5rem)] leading-[1.15] font-semibold tracking-[-0.04em] whitespace-nowrap">
+                      <Link href="/compounding" className={`px-[0.35em] transition-colors duration-300 hover:text-gold ${row ? "text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.45)] hover:[-webkit-text-stroke-color:var(--color-gold)]" : ""}`}>{n}</Link>
+                      <span aria-hidden className="size-3 rounded-full bg-gold" />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* One customer, in their words */}
+      <section className="pad py-24 lg:py-36">
+        <figure className="mx-auto max-w-[1100px] text-center">
+          <Stars className="mx-auto h-6" />
+          <blockquote data-fx="read" className="mt-10 font-display text-[clamp(1.7rem,3.4vw,3.4rem)] leading-[1.22] font-semibold tracking-[-0.035em]">“Always friendly, courteous and informative. I would recommend their services to everyone...Texas Road Pharmacy employees all go above and beyond to assist everyone.”</blockquote>
+          <figcaption className="mt-10 flex items-center justify-center gap-3"><span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-gold font-semibold text-deep">M</span><span className="text-left"><span className="block font-semibold">Marcia</span><span className="text-[14px] text-slate">Google review</span></span></figcaption>
+          <div className="mt-10"><Button href="/testimonials" kind="line">See Testimonials</Button></div>
+        </figure>
+      </section>
+
+      {/* Insurance */}
+      <section className="pad pb-8">
+        <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-24">
+          <h2 data-lines className="t3">We accept all major insurance plans including <em className="accent">PAAD, Medicaid, and Medicare Part D Plans.</em></h2>
+          <p data-up className="text-[15px] text-slate">Texas Road Pharmacy is not affiliated with any insurance company or agent, and this information is for general knowledge purposes only. Insurance information is subject to change.</p>
+        </div>
+        <div data-up className="mt-12"><LogoSwap logos={insurers} /></div>
       </section>
     </PageMotion>
   );

@@ -23,8 +23,10 @@ const policies: [string, string][] = [
 
 export function Footer() {
   return (
-    <footer className="on-dark mt-auto bg-deep text-white">
-      <div className="relative overflow-clip border-b border-white/15 py-24 lg:py-36">
+    <footer className="mt-auto pt-20 lg:pt-28">
+      {/* The closing call: its own card, clear of the page above and the footer below */}
+      <div className="px-3 lg:px-5">
+      <div className="on-dark relative overflow-clip rounded-[32px] bg-deep py-20 text-white lg:rounded-[40px] lg:py-28">
         <div aria-hidden className="marquee absolute top-1/2 left-0 -translate-y-1/2 font-display text-[clamp(5rem,15vw,15rem)] leading-none font-semibold tracking-[-0.05em] whitespace-nowrap text-white/[0.05]">
           <span className="pr-[0.4em]">Texas Road Pharmacy · Old Bridge, NJ ·</span><span className="pr-[0.4em]">Texas Road Pharmacy · Old Bridge, NJ ·</span>
         </div>
@@ -33,7 +35,9 @@ export function Footer() {
           <div className="flex flex-wrap gap-3 lg:justify-end"><Button href="/transfer" kind="gold">Transfer Your Prescriptions</Button><Button href="/refill" kind="line" arrow={false}>Refill</Button></div>
         </div>
       </div>
-      <div className="pad pt-20 pb-10 lg:pt-28">
+      </div>
+      <div className="on-dark mt-3 rounded-t-[32px] bg-deep text-white lg:mt-5 lg:rounded-t-[40px]">
+      <div className="pad pt-20 pb-10 lg:pt-24">
         <div className="grid gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_0.8fr]">
           <div>
             <Image src="/logo-white.png" alt="Texas Road Pharmacy" width={423} height={235} className="h-auto w-[210px]" />
@@ -67,6 +71,7 @@ export function Footer() {
           </p>
           <p>The information provided on this website is for informational purposes only and is not intended as a substitute for professional medical advice, diagnosis, or treatment. Please consult your healthcare provider with questions concerning any medical condition. While we try to update our content often, medical information changes rapidly. Therefore, some information may be out of date.</p>
         </div>
+      </div>
       </div>
     </footer>
   );

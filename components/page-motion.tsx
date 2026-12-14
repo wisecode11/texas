@@ -16,18 +16,71 @@ const passing = (el: Element, start = "top bottom", end = "bottom top") => ({ tr
 
 /** Scenes that need a large screen, named by data-fx. */
 const wide: Record<string, Scene> = {
+  /** Home specialties: the row of cards travels left while each card turns in 3D by its distance from the middle. */
+  flow(el) {
+    const track = el.querySelector<HTMLElement>("[data-flow-track]")!, cards = find(el, "[data-flow-card]");
+    const num = el.querySelector("[data-flow-n]"), bar = el.querySelector("[data-flow-bar]");
+    const far = () => Math.max(0, track.scrollWidth - innerWidth);
+    const size = () => { el.style.height = `${far() + innerHeight * 1.2}px`; };
+    size();
+    ScrollTrigger.addEventListener("refreshInit", size);
+    const turn = () => {
+      const mid = innerWidth / 2;
+      cards.forEach((c) => {
+        const b = c.getBoundingClientRect(), d = (b.left + b.width / 2 - mid) / innerWidth;
+        gsap.set(c, { rotationY: gsap.utils.clamp(-28, 28, d * -36), z: -Math.abs(d) * 260, opacity: 1 - Math.min(Math.abs(d) * 0.55, 0.55) });
+      });
+    };
+    gsap.to(track, { x: () => -far(), ease: "none", scrollTrigger: { ...pinned(el), scrub: 0.5, onUpdate: (s) => {
+      turn();
+      if (num) num.textContent = `0${Math.min(cards.length, Math.floor(s.progress * cards.length) + 1)}`;
+      gsap.set(bar, { scaleX: s.progress });
+    } } });
+    turn();
+    return () => { ScrollTrigger.removeEventListener("refreshInit", size); el.style.height = ""; gsap.set(cards, { clearProps: "all" }); };
+  },
+  /** Home specialties: each card comes out of the distance, holds, then flies past while rings widen behind. */
+  zoom3(el) {
+    const cards = find(el, "[data-zcard]"), bars = find(el, "[data-zbar]"), rings = find(el, "[data-rings] i");
+    gsap.set(cards, { xPercent: -50, yPercent: -50 });
+    const tl = gsap.timeline({ scrollTrigger: { ...pinned(el), onUpdate: (s) => {
+      rings.forEach((r, k) => { const v = (k / rings.length + s.progress * 2.5) % 1; gsap.set(r, { scale: 0.3 + v * v * 9, opacity: Math.sin(v * Math.PI) * 0.8 }); });
+      bars.forEach((b, i) => gsap.set(b, { scaleX: gsap.utils.clamp(0, 1, s.progress * cards.length - i) }));
+    } } });
+    cards.forEach((c, i) => {
+      tl.fromTo(c, { autoAlpha: 0, scale: 0.35, filter: "blur(14px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 1, ease: "power2.out" }, i * 2);
+      if (i < cards.length - 1) tl.to(c, { autoAlpha: 0, scale: 3, filter: "blur(18px)", duration: 1, ease: "power2.in" }, i * 2 + 1.2);
+    });
+    tl.to({}, { duration: 0.6 });
+    return () => gsap.set(cards, { clearProps: "all" });
+  },
   /** Home: the full-screen photo draws in to a frame, and the next section appears beside it. */
   window(el) {
     const q = gsap.utils.selector(el);
-    gsap.set(q("[data-hero-next] > *"), { y: 80, opacity: 0 });
-    gsap.set(q("[data-hero-swap]"), { opacity: 0 });
-    gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: pinned(el) })
-      .to(q("[data-hero-text]"), { y: -90, opacity: 0, duration: 0.3 }, 0)
-      .fromTo(q("[data-hero-photo]"), { clipPath: "inset(0svh 0vw 0svh 0vw)" }, { clipPath: "inset(17svh 5vw 9svh 52vw)", duration: 0.7 }, 0)
-      .to(q("[data-hero-swap]"), { opacity: 1, duration: 0.35 }, 0.3)
-      .to(q("[data-hero-shade]"), { opacity: 0, duration: 0.5 }, 0.1)
-      .to(q("[data-hero-next] > *"), { y: 0, opacity: 1, stagger: 0.07, duration: 0.3, ease: "power2.out" }, 0.52)
-      .to({}, { duration: 0.22 });
+    const win = q("[data-hero-window]")[0] as HTMLElement;
+    const words = q("[data-hero-words]")[0];
+    const split = words ? SplitText.create(words, { type: "words" }) : null;
+    if (split) gsap.set(split.words, { opacity: 0.15 });
+    // The headline drifts against the pointer; the photos lean the other way
+    const box = q("[data-hero-stage]")[0] as HTMLElement, img = q("[data-hero-img]")[0], big = q("[data-hero-big]")[0];
+    const ix = gsap.quickTo(img, "x", { duration: 1, ease: "power3" }), iy = gsap.quickTo(img, "y", { duration: 1, ease: "power3" }), bx = gsap.quickTo(big, "x", { duration: 1.4, ease: "power3" });
+    const move = (e: PointerEvent) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; ix(x * -22); iy(y * -14); bx(x * 40); };
+    box.addEventListener("pointermove", move);
+    gsap.set(img, { scale: 1.06 });
+    const corner = () => `${win.offsetWidth / 2}px`;
+    gsap.timeline({ scrollTrigger: pinned(el) })
+      .to(q("[data-hero-copy]"), { yPercent: -12, opacity: 0, duration: 0.3, ease: "power2.in" }, 0)
+      .to(q("[data-hero-big]"), { yPercent: -30, opacity: 0, duration: 0.3 }, 0)
+      .to(q("[data-hero-tag]"), { opacity: 0, duration: 0.15 }, 0)
+      .fromTo(win, { top: 118, right: () => innerWidth * 0.04, width: () => innerWidth * 0.4, height: () => innerHeight - 150, borderTopLeftRadius: corner, borderTopRightRadius: corner, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
+        { top: 0, right: 0, width: () => innerWidth, height: () => innerHeight, borderTopLeftRadius: 0, borderTopRightRadius: 0, borderBottomLeftRadius: 0, borderBottomRightRadius: 0, duration: 0.5, ease: "power2.inOut", immediateRender: false }, 0.05)
+      .to(img, { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power2.inOut" }, 0.05)
+      .to(q("[data-hero-shade]"), { opacity: 1, duration: 0.25 }, 0.36)
+      .to(q("[data-hero-next]"), { opacity: 1, duration: 0.1 }, 0.5)
+      .fromTo(q("[data-hero-next] h2"), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.15 }, 0.5)
+      .to(split ? split.words : [], { opacity: 1, stagger: 0.008, duration: 0.1, ease: "none" }, 0.55)
+      .to({}, { duration: 0.15 });
+    return () => { box.removeEventListener("pointermove", move); split?.revert(); };
   },
   /** Home specialties: the next name lights up and its photo rises over the last, by scroll or by pointer. */
   stage(el) {
@@ -88,6 +141,21 @@ const wide: Record<string, Scene> = {
 
 /** Scenes for every screen size. */
 const any: Record<string, Scene> = {
+  /** Home opening: the headline's letters sharpen into place, then everything settles back as the page scrolls on. */
+  hero(el) {
+    const q = gsap.utils.selector(el);
+    const split = SplitText.create(q("[data-hero-title]")[0] as HTMLElement, { type: "words,chars", mask: "words" });
+    gsap.timeline({ defaults: { ease: "expo.out" } })
+      .from(split.chars, { yPercent: 110, opacity: 0, filter: "blur(10px)", duration: 1.4, stagger: 0.016 }, 0.2)
+      .from(q("[data-hero-in]"), { y: 30, opacity: 0, duration: 1.1, stagger: 0.12 }, 0.5);
+    return () => split.revert();
+  },
+
+  /** Services: the steps rise in turn while the line joining them draws across. */
+  steps(el) {
+    gsap.fromTo(el.querySelector("[data-step-line]"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", scrollTrigger: passing(el, "top 75%", "center 45%") });
+    gsap.from(find(el, "[data-step]"), { y: 70, opacity: 0, duration: 1, stagger: 0.15, ease: "power3.out", clearProps: "transform", scrollTrigger: { trigger: el, start: "top 80%" } });
+  },
   /** Home reviews: two rows of cards slide against each other with the scroll. */
   belts(el) {
     find(el, "[data-row]").forEach((row, i) => {

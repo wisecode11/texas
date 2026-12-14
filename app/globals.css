@@ -63,11 +63,13 @@
 /* The "Open" bubble over photo panels */
 .cursor-dot > span { scale: 0; transition: scale 0.45s var(--ease-out-soft); }
 .cursor-dot[data-on] > span { scale: 1; }
-.cursor-dot { transition: transform 0.18s linear; }
 
 /* A line of large type running across */
 .marquee { display: flex; width: max-content; }
 @media (prefers-reduced-motion: no-preference) { .marquee { animation: belt 50s linear infinite; } }
+
+/* Fine grid over the hero light, fading out from the middle */
+.hero-grid { background-image: linear-gradient(rgb(23 24 27 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(23 24 27 / 0.05) 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000, transparent 78%); }
 
 /* Reviews passing from right to left */
 .belt { display: flex; width: max-content; }
@@ -85,6 +87,8 @@
 @keyframes page-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 @keyframes grow { from { transform: scaleX(0); } }
+@keyframes cue { from { top: -40%; } to { top: 100%; } }
+@keyframes spin { to { rotate: 360deg; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 @keyframes settle { from { scale: 1.16; } }

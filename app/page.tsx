@@ -1,11 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Hours, OpenNow } from "@/components/hours";
+import { FlipWords } from "@/components/flip-words";
+import { HeroReel } from "@/components/hero-reel";
+import { ImageTrail } from "@/components/image-trail";
+import { Hours, StoreStatus } from "@/components/hours";
 import { PageMotion } from "@/components/page-motion";
 import { LogoSwap } from "@/components/logo-swap";
 import { Panels } from "@/components/panels";
 import { Arrow, Button, MaybeLink, Stars } from "@/components/ui";
+import { insurers } from "@/lib/insurers";
 import { links, mapHref, site, telHref } from "@/lib/site";
+
+// Photos for the hero trail, served small through the image optimizer
+const trail = ["advice", "delivery", "vaccine", "mixing", "hug", "pediatric"].map((n) => `/_next/image?url=%2Fpics%2F${n}.jpg&w=384&q=70`);
 
 const stores = [
   { href: links.appStore, top: "Download on the", name: "App Store", d: "M17 12.5c0-2.5 2-3.7 2.1-3.8a4.6 4.6 0 0 0-3.6-2c-1.5-.1-3 .9-3.700.9-.8 0-2-.9-3.2-.8a4.8 4.8 0 0 0-4 2.4c-1.700 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3.100 2.500 1.200-.1 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.400c1-1.400 1.300-2.700 1.400-2.800-.1 0-2.700-1-2.700-3.800zM14.600 5.200c.7-.8 1.100-2 1-3.200-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.5 2.900-1.300z" },
@@ -13,9 +20,14 @@ const stores = [
 ];
 
 const specialties = [
-  { name: "Pain Management", img: "knee", focus: "object-[60%_50%]" },
-  { name: "Hormone Therapy", img: "hug", focus: "object-[50%_35%]" },
-  { name: "Pediatric", img: "pediatric", focus: "object-[60%_40%]" },
+  { img: "dermatology", name: "Dermatology", line: "Our compounding pharmacists can improve both the aesthetic and therapeutic characteristics of individually customized medications, providing alternatives and unique advantages for the dermatology industry." },
+  { img: "dental", name: "Dental", line: "Trips to the dentist do not have to include unnecessary anxiety or discomfort." },
+  { img: "hormone-replacement", name: "Hormone Replacement", line: "Anyone who has been through puberty knows that hormones have a powerful effect on one’s body." },
+  { img: "pain", name: "Pain Management", line: "Acute pain easily can evolve into chronic pain, which can become difficult to treat." },
+  { img: "pediatrics", name: "Pediatrics", line: "It’s no secret that most kids don’t like taking medicine." },
+  { img: "veterinary", name: "Veterinary", line: "If you are like most pet owners you hate seeing your pet sick and you may hate the headache of getting them to take their medication even more." },
+  { img: "podiatry", name: "Podiatry", line: "We put a lot of pressure on our feet, and we often take them for granted until they start to ache." },
+  { img: "sports-joggers", name: "Sports Medicine", line: "Whether you're a workout enthusiast who needs to soothe aches, a high school player recovering from a sport injury, or a weekend warrior trying to ease pain during the work week, compounding can provide serious benefits for every kind of athlete." },
 ];
 
 const services = [
@@ -44,39 +56,51 @@ const faqs = [
   { q: "Why should I switch to your pharmacy?", a: <>See <Link href="/testimonials" className="link">what our customers say about us</Link>.</> },
 ];
 
-const insurers = [
-  ["express-scripts", "Express Scripts"], ["optum", "Optum"], ["clover", "Clover"], ["amerigroup", "Amerigroup RealSolutions in healthcare"], ["silverscript", "SilverScript"],
-  ["aarp", "AARP"], ["horizon", "Horizon Blue Cross Blue Shield"], ["aetna-purple", "Aetna"], ["medco", "Medco"], ["cvs-caremark", "CVS Caremark"],
-  ["wellcare", "WellCare"], ["aetna", "Aetna"], ["cigna", "Cigna"], ["unitedhealthcare", "United Healthcare"], ["humana", "Humana"],
-];
 
 export default function Home() {
   return (
     <PageMotion>
-      <section data-fx="window" className="lg:motion-safe:h-[270svh]">
-        <div className="lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:h-svh lg:motion-safe:overflow-clip">
-          <div data-hero-photo className="on-dark relative h-svh min-h-[640px] overflow-clip bg-deep text-white">
-            <div className="absolute inset-0 lg:left-[30%]"><Image src="/pics/shelf.jpg" alt="A pharmacist taking a bottle from a glass-fronted cabinet" width={2600} height={1734} preload sizes="(min-width: 64rem) 80vw, 180vw" className="cover settle object-[56%_35%]" /></div>
-            <div data-hero-swap className="absolute inset-0 opacity-0"><Image src="/pics/mixing.jpg" alt="" width={2000} height={1334} sizes="50vw" className="cover object-[50%_55%]" /></div>
-            <div data-hero-shade className="absolute inset-0 bg-[linear-gradient(90deg,#17181b_30%,rgb(23_24_27/0.6)_48%,rgb(23_24_27/0)_72%)] max-lg:bg-[linear-gradient(0deg,rgb(23_24_27/0.95)_20%,rgb(23_24_27/0.2)_75%)]" />
-            <div data-hero-text className="pad absolute inset-x-0 bottom-0 pb-12 lg:top-[92px] lg:flex lg:flex-col lg:justify-center lg:pb-0">
-              <h1>
-                <span className="rise block font-sans text-[clamp(1.05rem,1.3vw,1.3rem)] font-semibold text-gold">Texas Road Pharmacy</span>
-                <span data-lines className="t1 mt-4 block max-w-[10em] lg:max-w-[44vw] lg:text-[clamp(2.8rem,min(4.6vw,9svh),5.6rem)]">Your local community and family pharmacy in <em className="accent">Old Bridge, NJ!</em></span>
-              </h1>
-              <div className="rise mt-9 flex flex-col items-start gap-8 [animation-delay:.5s]">
-                <div className="flex flex-wrap gap-3">
-                  <Button href="/transfer" kind="gold">Transfer Your Prescriptions</Button>
-                  <Button href="/refill" kind="line" arrow={false}>Refill</Button>
-                </div>
-                <div className="border-l border-gold pl-5 max-lg:hidden lg:mt-4 [&_.text-slate]:text-white/80"><OpenNow /></div>
-              </div>
-            </div>
+      {/* Opening: real photos trail the pointer behind a large headline; a badge turns in the corner */}
+      <section data-fx="hero" className="relative isolate flex h-svh min-h-[640px] flex-col items-center justify-center overflow-clip bg-paper px-5 text-center">
+        <ImageTrail images={trail} />
+        <div className="relative z-2 flex flex-col items-center pt-16">
+          <div aria-hidden className="absolute -inset-x-[12%] -inset-y-[18%] -z-1 bg-[radial-gradient(closest-side,var(--color-paper)_62%,rgb(244_239_230/0))]" />
+          <div data-hero-in className="rounded-full border border-line bg-white/80 px-4 py-2 backdrop-blur"><StoreStatus compact /></div>
+          <h1 data-hero-title className="mt-8 max-w-[14ch] font-display text-[clamp(3rem,min(7.4vw,13svh),9rem)] leading-[0.94] font-semibold tracking-[-0.06em]">
+            Your local community and family pharmacy in <em className="accent">Old Bridge, NJ!</em>
+          </h1>
+          <p data-hero-in className="mt-8 flex items-center gap-3 text-[clamp(1.1rem,1.5vw,1.45rem)]">
+            <span aria-hidden className="size-2.5 rounded-full bg-gold" />
+            <FlipWords words={["Free Medication Delivery", "Immunizations", "Compounding Services", "Nutritional Supplements"]} className="font-semibold" />
+          </p>
+          <div data-hero-in className="mt-10 flex flex-wrap justify-center gap-3">
+            <Button href="/transfer">Transfer Your Prescriptions</Button>
+            <Button href="/refill" kind="line" arrow={false}>Refill</Button>
           </div>
-          <div data-hero-next className="pad py-24 lg:py-32 lg:motion-safe:pointer-events-none lg:motion-safe:*:opacity-0 lg:motion-safe:absolute lg:motion-safe:inset-y-0 lg:motion-safe:left-0 lg:motion-safe:flex lg:motion-safe:w-[52vw] lg:motion-safe:flex-col lg:motion-safe:justify-center lg:motion-safe:py-0 lg:motion-safe:pt-[6svh]">
-            <h2 className="t2">Personalized <em className="accent">Medication</em></h2>
-            <p className="lead mt-8 max-w-[34em]">Your health concerns are yours – nobody has the exact same concerns as you. Shouldn’t your medications be just as unique?</p>
-            <p className="lead mt-5 max-w-[34em]">Our expert compounding team will work with your doctor to customize your medication so it is a perfect fit for you. We can compound your pet’s meds, too!</p>
+        </div>
+        <a href={telHref} data-hero-in aria-label={`Call us at ${site.phone}`} className="group absolute right-[clamp(16px,4vw,64px)] bottom-[clamp(16px,5svh,48px)] z-2 flex size-[clamp(104px,9vw,140px)] items-center justify-center max-sm:hidden">
+          <svg viewBox="0 0 200 200" aria-hidden className="absolute inset-0 size-full animate-[spin_16s_linear_infinite] motion-reduce:animate-none">
+            <defs><path id="ring" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0" /></defs>
+            <text className="fill-navy text-[15.5px] font-semibold tracking-[0.32em] uppercase"><textPath href="#ring">Texas Road Pharmacy • Old Bridge, NJ •</textPath></text>
+          </svg>
+          <span className="flex size-[46%] items-center justify-center rounded-full bg-deep text-gold transition-transform duration-500 ease-out-soft group-hover:scale-110">
+            <svg viewBox="0 0 24 24" aria-hidden className="size-[42%]"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinejoin="round" /></svg>
+          </span>
+        </a>
+        <p data-hero-in aria-hidden className="absolute bottom-[clamp(16px,5svh,48px)] left-[clamp(16px,4vw,64px)] z-2 text-[13px] font-semibold tracking-[0.2em] text-slate uppercase max-lg:hidden">{site.street} · {site.city}</p>
+      </section>
+
+      {/* Personalized medication: the words light up as they are read, beside footage from a pharmacy */}
+      <section className="pad py-24 lg:py-36">
+        <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
+          <div>
+            <p className="font-semibold text-[#8b5e1a]">Compounding</p>
+            <h2 data-lines className="t2 mt-4">Personalized <em className="accent">Medication</em></h2>
+            <p data-fx="read" className="mt-8 font-display text-[clamp(1.4rem,2.3vw,2.4rem)] leading-[1.25] font-semibold tracking-[-0.03em]">Your health concerns are yours – nobody has the exact same concerns as you. Shouldn’t your medications be just as unique? Our expert compounding team will work with your doctor to customize your medication so it is a perfect fit for you. We can compound your pet’s meds, too!</p>
+            <div data-up className="mt-10"><Button href="/compounding">What is Compounding?</Button></div>
+          </div>
+          <div data-up className="on-dark relative aspect-[4/5] overflow-hidden rounded-[32px] bg-deep text-white lg:rounded-[40px]">
+            <HeroReel poster="/pics/shelf.jpg" clips={[{ src: "/videos/shelves.mp4", from: 0 }, { src: "/videos/closeup.mp4", from: 4 }]} />
           </div>
         </div>
       </section>
@@ -105,37 +129,34 @@ export default function Home() {
         <div data-split-photo className="relative min-h-[460px] overflow-hidden"><Image src="/pics/phone.jpg" alt="A woman smiling at her phone" width={2600} height={1463} sizes="(min-width: 64rem) 50vw, 100vw" className="cover object-[62%_50%]" /></div>
       </section>
 
-      {/* Specialties: big numbered names beside one framed photo, which changes as each name comes up */}
-      <section data-fx="stage" className="bg-mist lg:motion-safe:h-[320svh]">
-        <div className="pad grid gap-12 py-24 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-[clamp(40px,6vw,110px)] lg:py-0 lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:h-svh lg:motion-safe:pt-[92px]">
-          <div>
-            <p className="font-semibold text-blue">Compounding</p>
-            <h2 data-lines className="t2 mt-3 max-w-[12em]">Featured Compounding <em className="accent">Specialties</em></h2>
-            <ol className="mt-10 border-t border-navy/15 lg:mt-14">
-              {specialties.map((s, i) => (
-                <li key={s.name} data-stage-name data-on={i === 0} className="group border-b border-navy/15">
-                  <Link href="/compounding" className="flex items-center gap-6 py-5 lg:py-6">
-                    <span className="w-10 font-semibold text-gold tabular-nums">0{i + 1}</span>
-                    <span className="font-display text-[clamp(1.8rem,3.2vw,3.4rem)] leading-none font-semibold tracking-[-0.04em] transition-[color,translate] duration-500 ease-out-soft lg:text-navy/25 lg:group-hover:translate-x-3 lg:group-data-[on=true]:translate-x-3 lg:group-data-[on=true]:text-navy">{s.name}</span>
-                    <Arrow className="ml-auto size-6! transition-opacity duration-500 lg:opacity-0 lg:group-data-[on=true]:opacity-100" />
-                  </Link>
-                  <div className="photo mb-6 aspect-[4/3] lg:hidden"><Image src={`/pics/${s.img}.jpg`} alt="" width={2600} height={1734} sizes="100vw" className={s.focus} /></div>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-10"><Button href="/services">View All Services</Button></div>
-          </div>
-          <div className="relative max-lg:hidden">
-            <div className="relative aspect-[4/5] max-h-[calc(100svh-180px)] w-full overflow-hidden rounded-[32px] bg-sky">
-              {specialties.map((s, i) => (
-                <div key={s.img} data-stage-pic className="absolute inset-0 overflow-hidden" style={i ? { clipPath: "inset(100% 0% 0% 0%)" } : undefined}>
-                  <Image src={`/pics/${s.img}.jpg`} alt="" width={2600} height={1734} sizes="45vw" className={`cover ${s.focus}`} />
-                </div>
-              ))}
-              <span className="absolute bottom-0 left-0 z-1 h-1.5 w-full origin-left bg-gold" data-stage-bar style={{ transform: "scaleX(0.33)" }} />
+      {/* Specialties: a row of cards that turn in 3D as they pass the middle of the screen */}
+      <section data-fx="flow" className="on-dark relative mx-3 overflow-clip rounded-[32px] bg-deep text-white lg:mx-5 lg:rounded-[40px]">
+        <div className="lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:flex-col lg:motion-safe:justify-start">
+          <div className="pad flex flex-wrap items-end justify-between gap-6 pt-20 lg:pt-[112px]">
+            <h2 data-lines className="t2 max-w-[14em]">Featured Compounding <em className="accent">Specialties</em></h2>
+            <div className="flex items-center gap-6">
+              <p aria-hidden className="font-display text-[clamp(2.4rem,3.4vw,3.4rem)] leading-none font-semibold tracking-[-0.05em] text-white/35 tabular-nums max-lg:hidden"><b data-flow-n className="text-white">01</b>/0{specialties.length}</p>
+              <Button href="/compounding" kind="gold">View All</Button>
             </div>
-            <p aria-hidden className="absolute -bottom-10 left-0 text-[15px] font-semibold text-slate tabular-nums"><span data-stage-count>01</span> / 0{specialties.length}</p>
           </div>
+          <ul data-flow-track className="flex w-max gap-6 px-[clamp(20px,5vw,88px)] py-12 lg:gap-10 lg:motion-safe:px-[calc(50vw-min(400px,28vw,46svh)/2)] max-lg:w-auto max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto lg:[perspective:1500px] lg:py-[6svh]">
+            {specialties.map((s, i) => (
+              <li key={s.name} data-flow-card className="w-[min(360px,78vw)] shrink-0 snap-center lg:w-[min(400px,28vw,46svh)] lg:[transform-style:preserve-3d]">
+                <Link href="/compounding" className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#222327] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image src={`/pics/${s.img}-card.jpg`} alt="" width={1200} height={800} sizes="(min-width: 64rem) 400px, 78vw" className="cover object-[50%_30%] transition-transform duration-[1200ms] ease-out-soft group-hover:scale-[1.06]" />
+                    <span className="absolute top-4 left-4 rounded-full bg-deep/70 px-3 py-1 text-[13px] font-semibold text-gold tabular-nums backdrop-blur">0{i + 1}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="text-[1.6rem] leading-tight tracking-[-0.03em]">{s.name}</h3>
+                    <p className="mt-3 line-clamp-3 text-[15px] leading-[1.6] text-white/65">{s.line}</p>
+                    <span className="mt-auto flex items-center gap-2 pt-6 font-semibold text-gold">Learn more<span className="transition-transform duration-300 group-hover:translate-x-1"><Arrow /></span></span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div aria-hidden className="pad pb-16 max-lg:hidden"><span className="block h-[2px] overflow-hidden rounded-full bg-white/10"><span data-flow-bar className="block h-full origin-left scale-x-0 bg-gold" /></span></div>
         </div>
       </section>
 
@@ -186,17 +207,35 @@ export default function Home() {
           <h2 data-lines className="t2">We accept all major insurance plans including <em className="accent">PAAD, Medicaid, and Medicare Part D Plans.</em></h2>
           <p data-up className="text-[16px] text-slate">Texas Road Pharmacy is not affiliated with any insurance company or agent, and this information is for general knowledge purposes only. Insurance information is subject to change.</p>
         </div>
-        <div data-up className="mt-16 lg:mt-24"><LogoSwap logos={insurers as [string, string][]} /></div>
+        <div data-up className="mt-16 lg:mt-24"><LogoSwap logos={insurers} /></div>
       </section>
 
-      <section data-fx="blinds" className="relative h-[88svh] overflow-hidden bg-paper lg:h-svh">
-        <Image src="/pics/storefront.jpg" alt="The Texas Road Pharmacy storefront, with window signs for free deliveries and prescriptions" width={1224} height={1068} sizes="100vw" className="cover object-[50%_46%]" />
-        <div aria-hidden className="absolute -inset-x-px inset-y-0 flex motion-reduce:hidden">{[0, 1, 2, 3, 4, 5, 6].map((n) => <span key={n} data-slat className="-mx-px flex-1 origin-left bg-paper" />)}</div>
-        <div className="absolute bottom-0 left-0 w-full rounded-[28px] bg-paper p-8 sm:bottom-[clamp(20px,5vw,88px)] sm:left-[clamp(20px,5vw,88px)] sm:w-[440px] lg:p-11">
-          <h2 className="t3">Visit Us</h2>
-          <p className="mt-3">{site.street}, {site.city}</p>
-          <Hours className="mt-4" />
-          <a href={mapHref} aria-label="Open the map" className="absolute top-4 right-4 flex size-14 items-center justify-center rounded-full bg-gold text-deep"><Arrow /></a>
+      {/* Visit: today's status and hours beside the map of the store */}
+      <section className="px-3 lg:px-5">
+        <div className="grid gap-3 lg:grid-cols-[0.9fr_1.1fr] lg:gap-5">
+          <div className="on-dark flex flex-col justify-between gap-12 rounded-[32px] bg-deep p-8 text-white sm:p-12 lg:rounded-[40px] lg:p-16">
+            <div>
+              <h2 data-lines className="t2">Visit <em className="accent">Us</em></h2>
+              <a href={mapHref} className="mt-6 block text-[clamp(1.3rem,2vw,1.9rem)] leading-snug font-semibold tracking-[-0.02em] hover:text-gold">{site.street}<br />{site.city}</a>
+            </div>
+            <div data-up className="border-t border-white/20 pt-8 [&_.text-slate]:text-white/65"><StoreStatus /></div>
+            <div data-rises className="[&_dl>div]:border-white/15"><Hours /></div>
+            <div className="flex flex-wrap gap-3">
+              <Button href={mapHref} kind="gold">Get Directions</Button>
+              <Button href={telHref} kind="line" arrow={false}>{site.phone}</Button>
+            </div>
+          </div>
+          <div data-fx="unfold" className="relative min-h-[460px] overflow-hidden rounded-[32px] bg-mist lg:rounded-[40px]">
+            <iframe title="Map to Texas Road Pharmacy, 1183 Englishtown Rd, Old Bridge NJ" loading="lazy" referrerPolicy="no-referrer" src="https://www.google.com/maps?q=Texas+Road+Pharmacy+1183+Englishtown+Rd+Old+Bridge+NJ+08857&output=embed" className="absolute inset-0 size-full border-0 grayscale-[0.35]" />
+            <a href={mapHref} className="group absolute bottom-5 left-5 flex max-w-[calc(100%-40px)] items-center gap-4 rounded-[22px] bg-paper py-3 pr-3 pl-4 shadow-[0_24px_50px_-20px_rgb(0_0_0/0.45)]">
+              <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-gold text-deep">
+                <span aria-hidden className="absolute inset-0 animate-[pulse-ring_2s_ease-out_infinite] rounded-full bg-gold" />
+                <svg viewBox="0 0 24 24" aria-hidden className="relative size-5"><path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" strokeWidth={1.8} /></svg>
+              </span>
+              <span className="leading-tight"><span className="block font-semibold">Texas Road Pharmacy</span><span className="text-[14px] text-slate">{site.street}, {site.city}</span></span>
+              <span className="ml-2 flex size-10 shrink-0 items-center justify-center rounded-full bg-deep text-white transition-transform group-hover:rotate-[-45deg]"><Arrow /></span>
+            </a>
+          </div>
         </div>
       </section>
     </PageMotion>

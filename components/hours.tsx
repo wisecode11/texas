@@ -59,3 +59,39 @@ export function OpenNow({ className = "" }: { className?: string }) {
     </div>
   );
 }
+
+const fmt = (h: number) => `${h > 12 ? h - 12 : h}:00 ${h >= 12 ? "p.m." : "a.m."}`;
+const dayName = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** The store's state right now, worked out from the hours above: open until when, or when it opens next. */
+export function StoreStatus({ className = "", compact }: { className?: string; compact?: boolean }) {
+  const now = useStoreTime();
+  if (!now) return <p className={className}>Mon - Fri: 9:00 a.m. to 6:00 p.m.</p>;
+  const today = days.find((x) => x.days.includes(now.getDay()))!;
+  const h = now.getHours() + now.getMinutes() / 60;
+  const open = h >= 9 && h < today.close;
+  const time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  let line: string;
+  if (open) line = `Open now · closes at ${fmt(today.close)}`;
+  else if (h < 9) line = "Closed now · opens today at 9:00 a.m.";
+  else line = `Closed now · opens ${now.getDay() === 6 ? "Sunday" : "tomorrow"} at 9:00 a.m.`;
+  const dot = (
+    <span className="relative flex size-2.5 shrink-0">
+      {open && <span className="absolute inset-0 animate-[pulse-ring_1.8s_ease-out_infinite] rounded-full bg-[#1fa463]" />}
+      <span className={`relative size-2.5 rounded-full ${open ? "bg-[#1fa463]" : "bg-[#c8503f]"}`} />
+    </span>
+  );
+  if (compact) return <p className={`flex items-center gap-2.5 text-[14px] font-semibold ${className}`}>{dot}{line}</p>;
+  return (
+    <div className={className}>
+      <p className="text-[14px] font-semibold tracking-[0.14em] text-slate uppercase">{dayName[now.getDay()]} · {time} in Old Bridge</p>
+      <p className="mt-2 flex items-center gap-3 text-[clamp(1.2rem,1.7vw,1.6rem)] font-semibold tracking-[-0.02em]">
+        <span className="relative flex size-3">
+          {open && <span className="absolute inset-0 animate-[pulse-ring_1.8s_ease-out_infinite] rounded-full bg-[#1fa463]" />}
+          <span className={`relative size-3 rounded-full ${open ? "bg-[#1fa463]" : "bg-[#c8503f]"}`} />
+        </span>
+        {line}
+      </p>
+    </div>
+  );
+}
