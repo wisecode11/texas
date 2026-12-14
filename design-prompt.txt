@@ -1,0 +1,106 @@
+Build 5 Premium Website Pages – Complete UI/UX ImplementationI want you to design and develop the remaining 5 pages of the website:
+
+
+About Us
+Services
+Clinic
+Gift Shop
+Visit Us
+1. Critical Instruction – Do Not Modify the HomepageThe Home Page is already completed and perfectly designed. Do not modify, redesign, replace, or make any changes to the existing Home Page.
+
+The routes for these five pages have already been created, but their UI has not been implemented yet. Your task is to build the complete UI for these existing routes.
+
+Preserve the existing homepage design, animations, layout, components, and functionality.
+2. Design Direction – Premium Digital ExperienceCreate a highly premium, modern, clean, visually impressive, and well-organized website.
+
+The design should feel like a high-end international brand, not a typical template-based website.
+
+Focus on:
+
+
+Modern and sophisticated layouts.
+Strong visual hierarchy and typography.
+Clean spacing and balanced compositions.
+Beautiful transitions between sections.
+Creative use of imagery, depth, shadows, and lighting.
+Consistent branding across all five pages.
+Unique visual identity for each page while maintaining a unified design language.
+
+
+Avoid generic card-based layouts, repetitive sections, unnecessary boxes, and cluttered UI.
+3. Advanced 3D & Animation ExperienceUse advanced animation technologies wherever they genuinely improve the experience.
+
+You can use:
+
+
+Three.js – Realistic 3D objects, environments, and interactive scenes.
+GSAP + ScrollTrigger – Smooth scroll-based animations and section transitions.
+Cursor-Reactive Shaders – Interactive visual effects responding to cursor movement.
+React Bits – Creative interactive UI components.
+Theatre.js – Cinematic animation control and 3D scene choreography.
+Rive – Interactive UI animations.
+WebGPU – Advanced rendering where supported and appropriate.
+Spatial Web UI – Create a sense of depth beyond traditional flat interfaces.
+Art-Directed Digital Experiences – Creative, immersive visual storytelling.
+
+
+Take inspiration from the creative direction and execution quality of Resn, Pentagram, and Bruno Simon.
+
+Do not blindly copy their websites. Create an original experience using similar levels of creativity, polish, and interaction.
+4. Unique Experience for Every PageDo not make all five pages look like variations of the same template.
+
+Each page should have its own visual storytelling:
+
+
+About Us: A visually engaging brand story with immersive transitions, meaningful imagery, and elegant storytelling.
+Services: Present services through creative layouts, interactive visuals, and relevant animations that communicate each service clearly.
+Clinic: Build a premium clinic experience with sophisticated visuals, realistic 3D elements, and a clean, professional layout.
+Gift Shop: Create an attractive shopping experience with beautiful product presentation, interactive product visuals, and smooth interactions.
+Visit Us: Create an engaging location and visitor experience with beautiful layouts, clear information, and interactive visual elements.
+5. Scroll Behaviour & Section TransitionsThis is extremely important.
+
+I do not want users to feel like they are simply scrolling through separate blocks or static sections.
+
+Create a connected experience where:
+
+
+One section naturally transitions into the next.
+Previous sections visually lead into upcoming sections.
+Elements move, transform, expand, or change during scrolling.
+Animations have meaningful relationships with the content.
+Every section introduces a fresh visual experience.
+Transitions feel smooth, cinematic, and intentional.
+
+
+Use GSAP ScrollTrigger for sophisticated scroll behaviour where appropriate.
+6. Quality & Performance
+Make every page fully responsive.
+Ensure animations are smooth and optimized.
+Avoid unnecessary heavy 3D rendering.
+Maintain accessibility and readable content.
+Ensure all navigation links work correctly.
+Use reusable components where appropriate.
+Maintain consistent typography, colors, and branding.
+Do not sacrifice usability for visual effects.
+7. Final Implementation RequirementsBefore starting, inspect the existing project structure, homepage, design system, assets, and existing routes.
+
+Understand the existing visual language and extend it consistently.
+
+Build all five pages completely. Do not just create hero sections or placeholder layouts.
+
+Every page must have:
+
+
+A professionally designed hero section.
+Multiple meaningful content sections.
+Relevant imagery and visual storytelling.
+High-quality animations and interactions.
+Smooth transitions between sections.
+A professionally designed footer.
+
+
+Important: Do not touch the existing Home Page. Do not break existing functionality or routes.
+
+I want a complete, production-quality implementation of all five remaining pages with a premium, immersive, modern digital experience.
+
+Use your own creative judgment. Do not limit yourself to conventional website layouts. Focus on originality, visual impact, usability, and exceptional execution.
