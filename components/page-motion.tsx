@@ -217,6 +217,14 @@ const any: Record<string, Scene> = {
   widen(el) {
     gsap.fromTo(el, { clipPath: "inset(0% 22% 0% 22%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: passing(el, "top bottom", "top 30%") });
   },
+  /** Home storefront: while it scrolls in, the card opens out to the edges and the photo settles inside it. */
+  store(el) {
+    const photo = el.querySelector("[data-store-photo]"), lines = find(el, "[data-store-line]");
+    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: passing(el, "top bottom", "top 20%") });
+    tl.fromTo(el, { clipPath: "inset(0% 10% 0% 10% round 40px)" }, { clipPath: "inset(0% 0% 0% 0% round 40px)" }, 0)
+      .fromTo(photo, { scale: 1.3, yPercent: -6 }, { scale: 1, yPercent: 0 }, 0)
+      .fromTo(lines, { yPercent: 110 }, { yPercent: 0, stagger: 0.08, duration: 0.5 }, 0.4);
+  },
   /** Transfer and refill: form rows arrive one after another. */
   form(el) {
     gsap.from(el.children, { x: 60, opacity: 0, duration: 0.9, stagger: 0.09, delay: 0.5, ease: "power3.out", clearProps: "all" });

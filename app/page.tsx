@@ -7,6 +7,7 @@ import { Hours, StoreStatus } from "@/components/hours";
 import { PageMotion } from "@/components/page-motion";
 import { LogoSwap } from "@/components/logo-swap";
 import { Panels } from "@/components/panels";
+import { Storefront } from "@/components/storefront";
 import { Arrow, Button, MaybeLink, Stars } from "@/components/ui";
 import { insurers } from "@/lib/insurers";
 import { links, mapHref, site, telHref } from "@/lib/site";
@@ -23,6 +24,9 @@ const services = [
   { title: "Free Medication Delivery", img: "/pics/delivery.jpg", focus: "object-[50%_30%]", href: "/services", text: "Our free delivery service brings the store to your door. This service is available throughout Old Bridge and the surrounding communities." },
   { title: "Immunizations", img: "/pics/vaccine.jpg", focus: "object-[50%_22%]", href: "/services", text: "We are proud to offer a variety of vaccines, including flu, COVID-19, shingles, and more. Book your next vaccine with our pharmacy today!" },
   { title: "Nutritional Supplements", img: "/pics/supplements.jpg", focus: "object-[65%_50%]", href: "/services", text: "We stock affordable, quality products to give your body the boost it needs to stay healthy." },
+  { title: "Prescription Transfers", img: "/pics/help.jpg", focus: "object-[40%_50%]", href: "/transfer", text: "Want to start with our pharmacy? Use our transfer page or call us, and we will take care of the rest." },
+  { title: "Prescription Refills", img: "/pics/counter.jpg", focus: "object-[50%_45%]", href: "/refill", text: "Use our refill page or call us, and your medication will be ready for pickup or free delivery." },
+  { title: "Ask Our Pharmacist", img: "/pics/pharmacist.jpg", focus: "object-[25%_40%]", href: "/contact", text: "Have questions about the medications you are taking? Our pharmacists are always available to answer any question." },
 ];
 
 const reviews = [
@@ -169,6 +173,8 @@ export default function Home() {
 
       {/* Visit: today's status and hours beside the map of the store */}
       <section className="px-3 lg:px-5">
+        {/* Our own storefront, so people know the red sign when they pull in */}
+        <Storefront />
         <div className="grid gap-3 lg:grid-cols-[0.9fr_1.1fr] lg:gap-5">
           <div className="on-dark flex flex-col justify-between gap-12 rounded-[32px] bg-deep p-8 text-white sm:p-12 lg:rounded-[40px] lg:p-16">
             <div>
