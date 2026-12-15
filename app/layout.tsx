@@ -13,7 +13,7 @@ const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Texas Road Pharmacy | Old Bridge, NJ", template: "%s | Texas Road Pharmacy" },
-  description: "Your local community and family pharmacy in Old Bridge, NJ. Free delivery, immunizations, compounding and nutritional supplements.",
+  description: "Your local community and family pharmacy in Old Bridge, NJ. Free delivery, immunizations and nutritional supplements.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

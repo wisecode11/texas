@@ -25,20 +25,6 @@ const services = [
     </>,
   },
   {
-    id: "mixing", title: "Compounding Services", alt: "Gloved hands holding a mortar and pestle", focus: "object-[50%_50%]",
-    body: <>
-      <p>Your health concerns are yours – nobody has the exact same concerns as you. Shouldn’t your medications be just as unique? With compounding, we can work with your doctor to customize your medication so it is your perfect fit. We can compound your pet’s meds, too!</p>
-      <p className="mt-4 font-semibold">Benefits of compounding include:</p>
-      <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-gold">
-        <li>When the strength, form, or ingredient you need is not commercially available</li>
-        <li>It can be a safer alternative to some commercial products</li>
-        <li>If you have an ingredient sensitivity or allergy</li>
-        <li>If you are a woman going through menopause or have a hormone imbalance</li>
-      </ul>
-      <Button href="/compounding" kind="gold" className="mt-7">What is Compounding?</Button>
-    </>,
-  },
-  {
     id: "supplements", title: "Nutritional Supplements", alt: "Amber supplement capsules beside a glass jar", focus: "object-[70%_50%]",
     body: <>
       <p>Even if you are leading a healthy lifestyle and eating right, you may still be lacking essential vitamins and minerals. This is especially true if you are taking maintenance medications for chronic conditions, which can deplete your nutrients and leave you dealing with unpleasant side effects. Luckily, we can help! We stock affordable, quality products to give your body the boost it needs to stay healthy.</p>
@@ -55,8 +41,6 @@ const steps = [
   { title: "Refill", text: "Use our refill page or call us.", go: "Refill", href: "/refill" },
   { title: "Free Medication Delivery", text: "Our free delivery service brings the store to your door.", go: "Call Us", href: telHref },
 ];
-
-const specialties = ["Dermatology", "Dental", "Hormone Replacement", "Pain Management", "Pediatrics", "Veterinary", "Podiatry", "Sports Medicine"];
 
 export default function Services() {
   return (
@@ -109,30 +93,6 @@ export default function Services() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* Compounding specialties running across in two rows */}
-      <section className="on-dark overflow-clip rounded-[32px] bg-deep py-24 text-white mx-3 lg:mx-5 lg:rounded-[40px] lg:py-32">
-        <div className="pad flex flex-wrap items-end justify-between gap-8">
-          <h2 data-lines className="t2">Compounding <em className="accent">Specialties</em></h2>
-          <Button href="/compounding" kind="gold">What is Compounding?</Button>
-        </div>
-        <div className="mt-14 space-y-3 lg:mt-20">
-          {[0, 1].map((row) => (
-            <div key={row} aria-hidden={row === 1 || undefined} className={`marquee ${row ? "[animation-direction:reverse]" : ""}`}>
-              {[0, 1].map((half) => (
-                <ul key={half} aria-hidden={half === 1 || undefined} className="flex shrink-0 items-center">
-                  {(row ? [...specialties].reverse() : specialties).map((n) => (
-                    <li key={n} className="flex items-center font-display text-[clamp(2.4rem,5.5vw,5.5rem)] leading-[1.15] font-semibold tracking-[-0.04em] whitespace-nowrap">
-                      <Link href="/compounding" className={`px-[0.35em] transition-colors duration-300 hover:text-gold ${row ? "text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.45)] hover:[-webkit-text-stroke-color:var(--color-gold)]" : ""}`}>{n}</Link>
-                      <span aria-hidden className="size-3 rounded-full bg-gold" />
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          ))}
         </div>
       </section>
 

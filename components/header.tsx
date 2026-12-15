@@ -8,7 +8,6 @@ import { site, telHref } from "@/lib/site";
 
 const items = [
   { href: "/services", label: "Services" },
-  { href: "/compounding", label: "Compounding" },
   { href: "/contact", label: "Contact Us" },
   { href: "/transfer", label: "Transfer" },
   { href: "/refill", label: "Refill" },

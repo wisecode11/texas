@@ -12,28 +12,16 @@ import { insurers } from "@/lib/insurers";
 import { links, mapHref, site, telHref } from "@/lib/site";
 
 // Photos for the hero trail, served small through the image optimizer
-const trail = ["advice", "delivery", "vaccine", "mixing", "hug", "pediatric"].map((n) => `/_next/image?url=%2Fpics%2F${n}.jpg&w=384&q=70`);
+const trail = ["advice", "delivery", "vaccine", "shelf", "hug", "pediatric"].map((n) => `/_next/image?url=%2Fpics%2F${n}.jpg&w=384&q=70`);
 
 const stores = [
   { href: links.appStore, top: "Download on the", name: "App Store", d: "M17 12.5c0-2.5 2-3.7 2.1-3.8a4.6 4.6 0 0 0-3.6-2c-1.5-.1-3 .9-3.700.9-.8 0-2-.9-3.2-.8a4.8 4.8 0 0 0-4 2.4c-1.700 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3.100 2.500 1.200-.1 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.400c1-1.400 1.300-2.700 1.400-2.800-.1 0-2.700-1-2.700-3.800zM14.600 5.200c.7-.8 1.100-2 1-3.200-1 0-2.200.7-2.900 1.500-.6.7-1.200 1.900-1 3 1.100.1 2.200-.5 2.900-1.300z" },
   { href: links.googlePlay, top: "GET IT ON", name: "Google Play", d: "M4 1.5v21L21 12z" },
 ];
 
-const specialties = [
-  { img: "dermatology", name: "Dermatology", line: "Our compounding pharmacists can improve both the aesthetic and therapeutic characteristics of individually customized medications, providing alternatives and unique advantages for the dermatology industry." },
-  { img: "dental", name: "Dental", line: "Trips to the dentist do not have to include unnecessary anxiety or discomfort." },
-  { img: "hormone-replacement", name: "Hormone Replacement", line: "Anyone who has been through puberty knows that hormones have a powerful effect on one’s body." },
-  { img: "pain", name: "Pain Management", line: "Acute pain easily can evolve into chronic pain, which can become difficult to treat." },
-  { img: "pediatrics", name: "Pediatrics", line: "It’s no secret that most kids don’t like taking medicine." },
-  { img: "veterinary", name: "Veterinary", line: "If you are like most pet owners you hate seeing your pet sick and you may hate the headache of getting them to take their medication even more." },
-  { img: "podiatry", name: "Podiatry", line: "We put a lot of pressure on our feet, and we often take them for granted until they start to ache." },
-  { img: "sports-joggers", name: "Sports Medicine", line: "Whether you're a workout enthusiast who needs to soothe aches, a high school player recovering from a sport injury, or a weekend warrior trying to ease pain during the work week, compounding can provide serious benefits for every kind of athlete." },
-];
-
 const services = [
   { title: "Free Medication Delivery", img: "/pics/delivery.jpg", focus: "object-[50%_30%]", href: "/services", text: "Our free delivery service brings the store to your door. This service is available throughout Old Bridge and the surrounding communities." },
   { title: "Immunizations", img: "/pics/vaccine.jpg", focus: "object-[50%_22%]", href: "/services", text: "We are proud to offer a variety of vaccines, including flu, COVID-19, shingles, and more. Book your next vaccine with our pharmacy today!" },
-  { title: "Compounding Services", img: "/pics/mixing.jpg", focus: "object-[50%_50%]", href: "/compounding", text: "With compounding, we can work with your doctor to customize your medication so it is your perfect fit. We can compound your pet’s meds, too!" },
   { title: "Nutritional Supplements", img: "/pics/supplements.jpg", focus: "object-[65%_50%]", href: "/services", text: "We stock affordable, quality products to give your body the boost it needs to stay healthy." },
 ];
 
@@ -71,7 +59,7 @@ export default function Home() {
           </h1>
           <p data-hero-in className="mt-8 flex items-center gap-3 text-[clamp(1.1rem,1.5vw,1.45rem)]">
             <span aria-hidden className="size-2.5 rounded-full bg-gold" />
-            <FlipWords words={["Free Medication Delivery", "Immunizations", "Compounding Services", "Nutritional Supplements"]} className="font-semibold" />
+            <FlipWords words={["Free Medication Delivery", "Immunizations", "Nutritional Supplements"]} className="font-semibold" />
           </p>
           <div data-hero-in className="mt-10 flex flex-wrap justify-center gap-3">
             <Button href="/transfer">Transfer Your Prescriptions</Button>
@@ -90,14 +78,14 @@ export default function Home() {
         <p data-hero-in aria-hidden className="absolute bottom-[clamp(16px,5svh,48px)] left-[clamp(16px,4vw,64px)] z-2 text-[13px] font-semibold tracking-[0.2em] text-slate uppercase max-lg:hidden">{site.street} · {site.city}</p>
       </section>
 
-      {/* Personalized medication: the words light up as they are read, beside footage from a pharmacy */}
+      {/* Free delivery: the words light up as they are read, beside footage from the pharmacy */}
       <section className="pad py-24 lg:py-36">
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
-            <p className="font-semibold text-[#8b5e1a]">Compounding</p>
-            <h2 data-lines className="t2 mt-4">Personalized <em className="accent">Medication</em></h2>
-            <p data-fx="read" className="mt-8 font-display text-[clamp(1.4rem,2.3vw,2.4rem)] leading-[1.25] font-semibold tracking-[-0.03em]">Your health concerns are yours – nobody has the exact same concerns as you. Shouldn’t your medications be just as unique? Our expert compounding team will work with your doctor to customize your medication so it is a perfect fit for you. We can compound your pet’s meds, too!</p>
-            <div data-up className="mt-10"><Button href="/compounding">What is Compounding?</Button></div>
+            <p className="font-semibold text-[#8b5e1a]">Free Medication Delivery</p>
+            <h2 data-lines className="t2 mt-4">Brought to <em className="accent">your door</em></h2>
+            <p data-fx="read" className="mt-8 font-display text-[clamp(1.4rem,2.3vw,2.4rem)] leading-[1.25] font-semibold tracking-[-0.03em]">Bad weather? Under the weather? Relax at home, your medications are on their way to you. Our free delivery service brings the store to your door. That means you never have to wait in a pharmacy line again, or drive across town.</p>
+            <div data-up className="mt-10 flex flex-wrap gap-3"><Button href={telHref}>Call Us {site.phone}</Button><Button href="/services" kind="line" arrow={false}>All Services</Button></div>
           </div>
           <div data-up className="on-dark relative aspect-[4/5] overflow-hidden rounded-[32px] bg-deep text-white lg:rounded-[40px]">
             <HeroReel poster="/pics/shelf.jpg" clips={[{ src: "/videos/shelves.mp4", from: 0 }, { src: "/videos/closeup.mp4", from: 4 }]} />
@@ -127,37 +115,6 @@ export default function Home() {
           </div>
         </div>
         <div data-split-photo className="relative min-h-[460px] overflow-hidden"><Image src="/pics/phone.jpg" alt="A woman smiling at her phone" width={2600} height={1463} sizes="(min-width: 64rem) 50vw, 100vw" className="cover object-[62%_50%]" /></div>
-      </section>
-
-      {/* Specialties: a row of cards that turn in 3D as they pass the middle of the screen */}
-      <section data-fx="flow" className="on-dark relative mx-3 mt-20 overflow-clip rounded-[32px] lg:mt-28 bg-deep text-white lg:mx-5 lg:rounded-[40px]">
-        <div className="lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:flex-col lg:motion-safe:justify-start">
-          <div className="pad flex flex-wrap items-end justify-between gap-6 pt-20 lg:pt-[112px]">
-            <h2 data-lines className="t2 max-w-[14em]">Featured Compounding <em className="accent">Specialties</em></h2>
-            <div className="flex items-center gap-6">
-              <p aria-hidden className="font-display text-[clamp(2.4rem,3.4vw,3.4rem)] leading-none font-semibold tracking-[-0.05em] text-white/35 tabular-nums max-lg:hidden"><b data-flow-n className="text-white">01</b>/0{specialties.length}</p>
-              <Button href="/compounding" kind="gold">View All</Button>
-            </div>
-          </div>
-          <ul data-flow-track className="flex w-max gap-6 px-[clamp(20px,5vw,88px)] py-12 lg:gap-10 lg:motion-safe:px-[calc(50vw-min(400px,28vw,46svh)/2)] max-lg:w-auto max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto lg:[perspective:1500px] lg:py-[6svh]">
-            {specialties.map((s, i) => (
-              <li key={s.name} data-flow-card className="w-[min(360px,78vw)] shrink-0 snap-center lg:w-[min(400px,28vw,46svh)] lg:[transform-style:preserve-3d]">
-                <Link href="/compounding" className="group flex h-full flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#222327] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image src={`/pics/${s.img}-card.jpg`} alt="" width={1200} height={800} sizes="(min-width: 64rem) 400px, 78vw" className="cover object-[50%_30%] transition-transform duration-[1200ms] ease-out-soft group-hover:scale-[1.06]" />
-                    <span className="absolute top-4 left-4 rounded-full bg-deep/70 px-3 py-1 text-[13px] font-semibold text-gold tabular-nums backdrop-blur">0{i + 1}</span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-7">
-                    <h3 className="text-[1.6rem] leading-tight tracking-[-0.03em]">{s.name}</h3>
-                    <p className="mt-3 line-clamp-3 text-[15px] leading-[1.6] text-white/65">{s.line}</p>
-                    <span className="mt-auto flex items-center gap-2 pt-6 font-semibold text-gold">Learn more<span className="transition-transform duration-300 group-hover:translate-x-1"><Arrow /></span></span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div aria-hidden className="pad pb-16 max-lg:hidden"><span className="block h-[2px] overflow-hidden rounded-full bg-white/10"><span data-flow-bar className="block h-full origin-left scale-x-0 bg-gold" /></span></div>
-        </div>
       </section>
 
       <section data-fx="belts" className="overflow-clip bg-paper py-24 lg:py-40">

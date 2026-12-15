@@ -184,13 +184,13 @@ const any: Record<string, Scene> = {
   blinds(el) {
     gsap.fromTo(find(el, "[data-slat]"), { scaleX: 1 }, { scaleX: 0, ease: "power1.inOut", stagger: 0.12, scrollTrigger: passing(el, "top 75%", "top 5%") });
   },
-  /** Compounding: the photo comes forward while the two lines of the title part. */
+  /** The photo comes forward while the two lines of the title part. */
   zoom(el) {
     const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: passing(el, "top top", "bottom top") });
     tl.to(el.querySelector("img"), { scale: 1.35 }, 0);
     find(el, "[data-part]").forEach((x, i) => tl.to(x, { x: i % 2 ? "22vw" : "-22vw", opacity: 0 }, 0));
   },
-  /** Compounding: a photo unfolds from a line down its middle. */
+  /** A photo unfolds from a line down its middle. */
   unfold(el) {
     gsap.fromTo(el, { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: passing(el, "top 85%", "top 10%") });
   },

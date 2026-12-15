@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // Compounding is no longer offered; send old links to the services page
+  async redirects() {
+    return [{ source: "/compounding", destination: "/services", permanent: true }];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
